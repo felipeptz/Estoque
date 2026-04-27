@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             dgvEstoque = new DataGridView();
+            id = new DataGridViewTextBoxColumn();
+            nome = new DataGridViewTextBoxColumn();
+            setor = new DataGridViewTextBoxColumn();
+            qntd = new DataGridViewTextBoxColumn();
             txtNome = new TextBox();
             lblModo = new Label();
             label1 = new Label();
@@ -45,12 +49,41 @@
             // 
             // dgvEstoque
             // 
+            dgvEstoque.AllowUserToAddRows = false;
+            dgvEstoque.AllowUserToDeleteRows = false;
             dgvEstoque.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvEstoque.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvEstoque.Columns.AddRange(new DataGridViewColumn[] { id, nome, setor, qntd });
             dgvEstoque.Location = new Point(12, 12);
             dgvEstoque.Name = "dgvEstoque";
+            dgvEstoque.ReadOnly = true;
             dgvEstoque.Size = new Size(702, 426);
             dgvEstoque.TabIndex = 0;
+            dgvEstoque.CellClick += dgvEstoque_CellClick;
+            // 
+            // id
+            // 
+            id.HeaderText = "ID";
+            id.Name = "id";
+            id.ReadOnly = true;
+            // 
+            // nome
+            // 
+            nome.HeaderText = "Nome";
+            nome.Name = "nome";
+            nome.ReadOnly = true;
+            // 
+            // setor
+            // 
+            setor.HeaderText = "Setor";
+            setor.Name = "setor";
+            setor.ReadOnly = true;
+            // 
+            // qntd
+            // 
+            qntd.HeaderText = "Quantidade";
+            qntd.Name = "qntd";
+            qntd.ReadOnly = true;
             // 
             // txtNome
             // 
@@ -144,6 +177,7 @@
             btSalvar.TabIndex = 9;
             btSalvar.Text = "&Salvar";
             btSalvar.UseVisualStyleBackColor = true;
+            btSalvar.Click += btSalvar_Click;
             // 
             // btRemover
             // 
@@ -155,6 +189,7 @@
             btRemover.TabIndex = 10;
             btRemover.Text = "E&xcluir";
             btRemover.UseVisualStyleBackColor = true;
+            btRemover.Click += btRemover_Click;
             // 
             // Form1
             // 
@@ -194,5 +229,9 @@
         private Button btLimpar;
         private Button btSalvar;
         private Button btRemover;
+        private DataGridViewTextBoxColumn id;
+        private DataGridViewTextBoxColumn nome;
+        private DataGridViewTextBoxColumn setor;
+        private DataGridViewTextBoxColumn qntd;
     }
 }
